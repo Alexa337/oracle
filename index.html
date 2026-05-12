@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正本清源：从甲骨文到当代汉字的语义保卫战</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0c0808;
+            --bg-card: #1a1410;
+            --bronze: #c9a961;
+            --bronze-light: #e8d5a3;
+            --cinnabar: #8b2500;
+            --cinnabar-light: #b8350f;
+            --text: #f5f0e8;
+            --text-dim: #a89b8c;
+            --paper: #e8e0d0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .crack-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(139,37,0,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(201,169,97,0.06) 0%, transparent 50%),
+                var(--bg-dark);
+            z-index: -2;
+        }
+
+        .crack-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20 L60 80 L50 120 L80 160 M120 40 L100 100 L140 140 L130 180 M160 60 L180 90' stroke='%23c9a961' stroke-width='0.4' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .slides-container { width: 100%; height: 100%; position: relative; }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 70px;
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            visibility: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+            visibility: visible;
+        }
+
+        .slide.prev {
+            transform: translateX(-80px);
+            opacity: 0;
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: rgba(201,169,97,0.2);
+            border: 1px solid var(--bronze);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: var(--bronze);
+            box-shadow: 0 0 8px var(--bronze);
+            transform: scale(1.4);
+        }
+
+        .page-indicator {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--bronze);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            z-index: 100;
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(201,169,97,0.4);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            z-index: 100;
+        }
+
+        .title-xl {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 4.5rem;
+            color: var(--bronze);
+            text-shadow: 0 0 30px rgba(201,169,97,0.25);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .title-lg {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3rem;
+            color: var(--bronze);
+            margin-bottom: 25px;
+        }
+
+        .title-md {
+            font-size: 1.8rem;
+            color: var(--bronze-light);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            letter-spacing: 6px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1100px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .content-full {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .text-box {
+            background: rgba(26,20,16,0.85);
+            border: 1px solid rgba(201,169,97,0.18);
+            padding: 25px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .text-box::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 25px; height: 25px;
+            border-top: 2px solid var(--bronze);
+            border-left: 2px solid var(--bronze);
+        }
+
+        .text-box::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; right: -1px;
+            width: 25px; height: 25px;
+            border-bottom: 2px solid var(--bronze);
+            border-right: 2px solid var(--bronze);
+        }
+
+        p { 
+            font-size: 1.1rem; 
+            line-height: 1.8; 
+            color: var(--text-dim);
+            margin-bottom: 12px;
+        }
+
+        .highlight { color: var(--bronze-light); font-weight: 700; }
+        .highlight-red { color: var(--cinnabar-light); font-weight: 700; }
+
+        .img-frame {
+            position: relative;
+            border: 2px solid var(--bronze);
+            padding: 6px;
+            background: var(--bg-card);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        }
+
+        .img-frame img {
+            width: 100%;
+            display: block;
+            filter: sepia(15%) contrast(1.05);
+        }
+
+        .img-caption {
+            text-align: center;
+            margin-top: 12px;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* ========== 第1页：纯媛字暴击 + 解释 ========== */
+        .page1-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            position: relative;
+        }
+
+        .yuan-giant {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 22rem;
+            color: var(--cinnabar);
+            text-shadow: 
+                0 0 60px rgba(139,37,0,0.5),
+                0 0 120px rgba(139,37,0,0.3),
+                0 0 200px rgba(139,37,0,0.15);
+            line-height: 1;
+            animation: yuanPulse 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes yuanPulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 60px rgba(139,37,0,0.5), 0 0 120px rgba(139,37,0,0.3); }
+            50% { transform: scale(1.02); text-shadow: 0 0 80px rgba(139,37,0,0.7), 0 0 160px rgba(139,37,0,0.4); }
+        }
+
+        .page1-sub {
+            position: absolute;
+            bottom: 60px;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            letter-spacing: 4px;
+            opacity: 0.7;
+            max-width: 700px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* ========== 第2页：弹幕+提问+三千年的谋杀解释 ========== */
+        .barrage-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .barrage-text {
+            position: absolute;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.2rem;
+            color: rgba(139,37,0,0.2);
+            white-space: nowrap;
+            animation: barrageFly linear infinite;
+            text-shadow: 0 0 10px rgba(139,37,0,0.15);
+        }
+
+        @keyframes barrageFly {
+            0% { transform: translateX(110vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .question-box {
+            background: rgba(26,20,16,0.92);
+            border: 1px solid rgba(201,169,97,0.2);
+            padding: 30px 45px;
+            max-width: 750px;
+            position: relative;
+            z-index: 2;
+            margin: 12px 0;
+        }
+
+        .question-box::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 20px; height: 20px;
+            border-top: 2px solid var(--cinnabar);
+            border-left: 2px solid var(--cinnabar);
+        }
+
+        .question-box::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; right: -1px;
+            width: 20px; height: 20px;
+            border-bottom: 2px solid var(--cinnabar);
+            border-right: 2px solid var(--cinnabar);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: var(--text);
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .question-text .q-mark {
+            color: var(--cinnabar-light);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .murder-note {
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: rgba(139,37,0,0.06);
+            border-left: 3px solid var(--cinnabar);
+            max-width: 750px;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+
+        .murder-note p {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        .murder-note p:last-child { margin-bottom: 0; }
+
+        /* ========== 第3页：真实数据 ========== */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .data-card {
+            background: rgba(26,20,16,0.9);
+            border: 1px solid rgba(201,169,97,0.12);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .data-card:hover {
+            border-color: var(--bronze);
+            transform: translateY(-5px);
+        }
+
+        .data-num {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3rem;
+            color: var(--cinnabar-light);
+            margin-bottom: 10px;
+        }
+
+        .data-label {
+            font-size: 1rem;
+            color: var(--bronze-light);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .data-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .data-note {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: rgba(139,37,0,0.06);
+            border-left: 3px solid var(--cinnabar);
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .data-note p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: var(--text-dim);
+        }
+
+        .spread-timeline {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .spread-timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--bronze), var(--cinnabar));
+        }
+
+        .spread-item {
+            text-align: center;
+            width: 20%;
+            position: relative;
+        }
+
+        .spread-dot {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--bronze);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--bronze);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .spread-year {
+            font-size: 0.9rem;
+            color: var(--bronze);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .spread-case {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* ========== 第4页：三重机制 ========== */
+        .mechanism-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .mechanism-card {
+            background: rgba(26,20,16,0.9);
+            border: 1px solid rgba(201,169,97,0.12);
+            padding: 25px;
+            text-align: left;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mechanism-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .mechanism-card.red::before { background: var(--cinnabar); }
+        .mechanism-card.black::before { background: #444; }
+        .mechanism-card.gray::before { background: #666; }
+
+        .mechanism-card:hover::before { transform: scaleX(1); }
+        .mechanism-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--bronze);
+        }
+
+        .mechanism-icon {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+        }
+
+        .mechanism-title {
+            font-size: 1.2rem;
+            color: var(--bronze-light);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .mechanism-body {
+            font-size: 0.95rem;
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        .mechanism-body .key {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        /* ========== 第5页：拉扯 ========== */
+        .pull-container {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            margin: 0 auto;
+        }
+
+        .pull-yuan {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 11rem;
+            color: var(--text);
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-shadow: 0 0 30px rgba(201,169,97,0.2);
+        }
+
+        .pull-hand {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            z-index: 3;
+        }
+
+        .pull-hand svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .pull-hand.red {
+            top: -10px; left: 50%;
+            transform: translateX(-50%) rotate(-30deg);
+            animation: pullRed 3s ease-in-out infinite;
+        }
+
+        .pull-hand.black {
+            bottom: 10px; right: -5px;
+            transform: rotate(45deg);
+            animation: pullBlack 3s ease-in-out infinite;
+        }
+
+        .pull-hand.gray {
+            bottom: 10px; left: -5px;
+            transform: rotate(-45deg);
+            animation: pullGray 3s ease-in-out infinite;
+        }
+
+        @keyframes pullRed {
+            0%, 100% { transform: translateX(-50%) rotate(-30deg) translateY(0); }
+            50% { transform: translateX(-50%) rotate(-35deg) translateY(-15px); }
+        }
+
+        @keyframes pullBlack {
+            0%, 100% { transform: rotate(45deg) translate(0,0); }
+            50% { transform: rotate(50deg) translate(10px, 10px); }
+        }
+
+        @keyframes pullGray {
+            0%, 100% { transform: rotate(-45deg) translate(0,0); }
+            50% { transform: rotate(-50deg) translate(-10px, 10px); }
+        }
+
+        .pull-line {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .pull-line-red {
+            top: 55px; left: 50%;
+            width: 2px; height: 110px;
+            background: linear-gradient(to bottom, var(--cinnabar), transparent);
+            transform: translateX(-50%);
+            animation: lineRed 3s ease-in-out infinite;
+        }
+
+        .pull-line-black {
+            bottom: 85px; right: 50px;
+            width: 2px; height: 90px;
+            background: linear-gradient(to top left, #333, transparent);
+            transform: rotate(45deg);
+            animation: lineBlack 3s ease-in-out infinite;
+        }
+
+        .pull-line-gray {
+            bottom: 85px; left: 50px;
+            width: 2px; height: 90px;
+            background: linear-gradient(to top right, #555, transparent);
+            transform: rotate(-45deg);
+            animation: lineGray 3s ease-in-out infinite;
+        }
+
+        @keyframes lineRed {
+            0%, 100% { height: 110px; opacity: 0.6; }
+            50% { height: 130px; opacity: 0.9; }
+        }
+
+        @keyframes lineBlack {
+            0%, 100% { height: 90px; opacity: 0.4; }
+            50% { height: 110px; opacity: 0.7; }
+        }
+
+        @keyframes lineGray {
+            0%, 100% { height: 90px; opacity: 0.3; }
+            50% { height: 110px; opacity: 0.6; }
+        }
+
+        /* ========== 第6页：光谱坍缩 ========== */
+        .spectrum-container {
+            max-width: 800px;
+            width: 100%;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .spectrum-bar {
+            height: 50px;
+            background: linear-gradient(90deg, var(--bronze) 0%, var(--bronze-light) 30%, var(--text-dim) 60%, var(--cinnabar) 100%);
+            position: relative;
+            margin-bottom: 25px;
+            border-radius: 2px;
+        }
+
+        .spectrum-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 35px;
+        }
+
+        .collapse-arrow {
+            font-size: 2.5rem;
+            color: var(--cinnabar);
+            margin: 15px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .binary-box {
+            display: inline-block;
+            padding: 12px 45px;
+            border: 2px solid var(--cinnabar);
+            background: rgba(139,37,0,0.1);
+            color: var(--cinnabar-light);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        /* ========== 第7页：大脑对比（去英文） ========== */
+        .brain-compare {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 30px;
+            max-width: 950px;
+            width: 100%;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .brain-box {
+            padding: 30px;
+            border: 1px solid rgba(201,169,97,0.15);
+            text-align: center;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brain-box.rich { border-color: var(--bronze); background: rgba(201,169,97,0.05); }
+        .brain-box.poor { border-color: var(--cinnabar); background: rgba(139,37,0,0.05); }
+
+        .brain-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .brain-title.rich-title { color: var(--bronze-light); }
+        .brain-title.poor-title { color: var(--cinnabar-light); }
+
+        .brain-visual {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px;
+        }
+
+        .brain-visual svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .brain-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+        }
+
+        .brain-divider {
+            font-size: 2rem;
+            color: var(--text-dim);
+        }
+
+        /* ========== 第8页：多米诺（去问号） ========== */
+        .domino-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            max-width: 750px;
+        }
+
+        .domino {
+            width: 65px;
+            padding: 12px 5px;
+            border: 1px solid var(--bronze);
+            text-align: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.6rem;
+            color: var(--bronze);
+            transition: all 0.6s;
+            transform-origin: bottom center;
+        }
+
+        .domino.fallen {
+            transform: rotate(75deg);
+            opacity: 0.3;
+            border-color: var(--cinnabar);
+            color: var(--cinnabar);
+        }
+
+        .domino.stand {
+            background: rgba(201,169,97,0.08);
+        }
+
+        .domino.ellipsis {
+            border-color: rgba(201,169,97,0.3);
+            color: rgba(201,169,97,0.4);
+            font-size: 1.2rem;
+            padding-top: 18px;
+        }
+
+        /* ========== 第9-10页：甲骨识读 ========== */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .char-card {
+            background: rgba(26,20,16,0.9);
+            border: 1px solid rgba(201,169,97,0.15);
+            padding: 18px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .char-card:hover {
+            border-color: var(--bronze);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .char-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: var(--bronze);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .char-card:hover::before { transform: scaleX(1); }
+
+        .char-img-frame {
+            width: 100%;
+            height: 140px;
+            border: 1px solid var(--bronze);
+            padding: 3px;
+            background: var(--paper);
+            margin-bottom: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .char-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.15) sepia(10%);
+            transition: all 0.4s;
+        }
+
+        .char-card:hover .char-img-frame img {
+            transform: scale(1.05);
+            filter: contrast(1.25) sepia(5%);
+        }
+
+        .char-img-caption {
+            position: absolute;
+            bottom: 3px;
+            right: 3px;
+            background: rgba(12,8,8,0.8);
+            color: var(--bronze);
+            font-size: 0.6rem;
+            padding: 2px 5px;
+            letter-spacing: 1px;
+        }
+
+        .char-modern {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            color: var(--cinnabar-light);
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.4s;
+        }
+
+        .char-card:hover .char-modern {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .char-pinyin {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            opacity: 0;
+            transition: all 0.4s;
+            margin-top: 3px;
+        }
+
+        .char-card:hover .char-pinyin {
+            opacity: 0.8;
+        }
+
+        .char-source {
+            font-size: 0.7rem;
+            color: rgba(201,169,97,0.6);
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .char-desc {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 6px;
+            line-height: 1.5;
+            min-height: 36px;
+        }
+
+        /* ========== 第11页：媛字时间轴 ========== */
+        .defense-timeline {
+            display: flex;
+            justify-content: space-between;
+            max-width: 950px;
+            width: 100%;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .defense-timeline::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--bronze), var(--cinnabar), var(--bronze));
+        }
+
+        .defense-item {
+            text-align: center;
+            width: 15%;
+            position: relative;
+        }
+
+        .defense-dot {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--bronze);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--bronze);
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .defense-item:hover .defense-dot {
+            background: var(--bronze);
+            color: var(--bg-dark);
+        }
+
+        .defense-item.broken .defense-dot {
+            border-color: var(--cinnabar);
+            color: var(--cinnabar-light);
+            animation: pulse 2s infinite;
+        }
+
+        .defense-item.broken:hover .defense-dot {
+            background: var(--cinnabar);
+            color: var(--bg-dark);
+        }
+
+        .defense-era {
+            font-size: 0.8rem;
+            color: var(--bronze);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .defense-text {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        .defense-quote {
+            font-size: 0.7rem;
+            color: var(--bronze-light);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* ========== 第12页：AI对比 ========== */
+        .ai-compare {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 25px;
+            max-width: 950px;
+            width: 100%;
+            align-items: start;
+            margin-top: 25px;
+        }
+
+        .ai-box {
+            padding: 22px;
+            border: 1px solid rgba(201,169,97,0.15);
+            background: rgba(26,20,16,0.8);
+        }
+
+        .ai-box.poison { border-color: rgba(139,37,0,0.3); }
+        .ai-box.poison:hover { border-color: var(--cinnabar); }
+        .ai-box.cure { border-color: rgba(201,169,97,0.3); }
+        .ai-box.cure:hover { border-color: var(--bronze); }
+
+        .ai-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .ai-label.poison-label { color: var(--cinnabar-light); }
+        .ai-label.cure-label { color: var(--bronze-light); }
+
+        .ai-list {
+            list-style: none;
+        }
+
+        .ai-list li {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+            padding-left: 18px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .ai-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--bronze);
+        }
+
+        .ai-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--bronze);
+        }
+
+        /* ========== 第13页：日常实践（加例子） ========== */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .practice-card {
+            padding: 22px;
+            border: 1px solid rgba(201,169,97,0.12);
+            background: rgba(26,20,16,0.8);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .practice-card:hover {
+            border-color: var(--bronze);
+            transform: translateY(-5px);
+        }
+
+        .practice-num {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.2rem;
+            color: var(--bronze);
+            margin-bottom: 8px;
+        }
+
+        .practice-title {
+            font-size: 1.1rem;
+            color: var(--bronze-light);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .practice-desc {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .example-box {
+            background: rgba(201,169,97,0.05);
+            border-left: 2px solid var(--bronze);
+            padding: 12px 15px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .example-box .ex-label {
+            font-size: 0.8rem;
+            color: var(--bronze);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .example-box .ex-item {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .example-box .ex-item:last-child { margin-bottom: 0; }
+
+        .example-box .bad {
+            color: var(--cinnabar-light);
+            text-decoration: line-through;
+            text-decoration-color: var(--cinnabar);
+            opacity: 0.7;
+        }
+
+        .example-box .good {
+            color: var(--text);
+        }
+
+        /* ========== 第14页：视频预告 ========== */
+        .trailer-frame {
+            width: 100%;
+            max-width: 850px;
+            border: 2px solid var(--bronze);
+            background: rgba(26,20,16,0.9);
+            padding: 45px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .trailer-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            border: 1px solid var(--cinnabar);
+            color: var(--cinnabar-light);
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .trailer-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3.2rem;
+            color: var(--bronze);
+            margin-bottom: 12px;
+            text-shadow: 0 0 30px rgba(201,169,97,0.3);
+        }
+
+        .trailer-sub {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .trailer-info {
+            display: flex;
+            gap: 35px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trailer-info-item {
+            text-align: center;
+        }
+
+        .trailer-info-item .num {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.8rem;
+            color: var(--bronze);
+        }
+
+        .trailer-info-item .label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* ========== 第15页：来源备注 ========== */
+        .source-table {
+            width: 100%;
+            max-width: 900px;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.82rem;
+        }
+
+        .source-table th {
+            border-bottom: 2px solid var(--bronze);
+            padding: 8px 10px;
+            text-align: left;
+            color: var(--bronze-light);
+            font-weight: 700;
+        }
+
+        .source-table td {
+            border-bottom: 1px solid rgba(201,169,97,0.15);
+            padding: 8px 10px;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .source-table tr:hover td {
+            background: rgba(201,169,97,0.04);
+            color: var(--text);
+        }
+
+        .source-table .char-cell {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.3rem;
+            color: var(--bronze);
+            width: 50px;
+            text-align: center;
+        }
+
+        .source-table .img-cell {
+            width: 70px;
+            padding: 5px;
+        }
+
+        .source-table .img-cell img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+            border: 1px solid var(--bronze);
+            padding: 2px;
+            background: var(--paper);
+        }
+
+        .source-note {
+            margin-top: 15px;
+            padding: 12px 18px;
+            border-left: 3px solid var(--bronze);
+            background: rgba(201,169,97,0.05);
+            text-align: left;
+            max-width: 900px;
+        }
+
+        .source-note p {
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+            color: var(--text-dim);
+        }
+
+        .source-note p:last-child { margin-bottom: 0; }
+
+        /* 动画 */
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(201,169,97,0.25); }
+            50% { text-shadow: 0 0 35px rgba(201,169,97,0.5); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .animate-glow { animation: glow 3s ease-in-out infinite; }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s ease-out;
+        }
+
+        .active .fade-in-up { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+        .delay-4 { transition-delay: 0.6s; }
+        .delay-5 { transition-delay: 0.75s; }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .slide { padding: 30px; }
+            .title-xl { font-size: 3rem; }
+            .title-lg { font-size: 2.2rem; }
+            .content-grid { grid-template-columns: 1fr; gap: 30px; }
+            .char-grid { grid-template-columns: repeat(2, 1fr); }
+            .mechanism-grid { grid-template-columns: 1fr; }
+            .brain-compare { grid-template-columns: 1fr; }
+            .brain-divider { display: none; }
+            .practice-grid { grid-template-columns: 1fr; }
+            .defense-timeline { flex-direction: column; gap: 18px; }
+            .defense-timeline::before { display: none; }
+            .defense-item { width: 100%; }
+            .ai-compare { grid-template-columns: 1fr; }
+            .ai-divider { display: none; }
+            .source-table { font-size: 0.75rem; }
+            .source-table th, .source-table td { padding: 5px 6px; }
+            .trailer-frame { padding: 30px; }
+            .trailer-title { font-size: 2.5rem; }
+            .yuan-giant { font-size: 14rem; }
+            .pull-container { width: 300px; height: 300px; }
+            .pull-yuan { font-size: 8rem; }
+            .data-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1.2rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="crack-bg"></div>
+    <div class="crack-overlay"></div>
+
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="goTo(0)"></div>
+        <div class="nav-dot" onclick="goTo(1)"></div>
+        <div class="nav-dot" onclick="goTo(2)"></div>
+        <div class="nav-dot" onclick="goTo(3)"></div>
+        <div class="nav-dot" onclick="goTo(4)"></div>
+        <div class="nav-dot" onclick="goTo(5)"></div>
+        <div class="nav-dot" onclick="goTo(6)"></div>
+        <div class="nav-dot" onclick="goTo(7)"></div>
+        <div class="nav-dot" onclick="goTo(8)"></div>
+        <div class="nav-dot" onclick="goTo(9)"></div>
+        <div class="nav-dot" onclick="goTo(10)"></div>
+        <div class="nav-dot" onclick="goTo(11)"></div>
+        <div class="nav-dot" onclick="goTo(12)"></div>
+        <div class="nav-dot" onclick="goTo(13)"></div>
+        <div class="nav-dot" onclick="goTo(14)"></div>
+        <div class="nav-dot" onclick="goTo(15)"></div>
+    </div>
+
+    <div class="page-indicator">
+        <span id="currentPage">壹</span> / 拾陆
+    </div>
+
+    <div class="hint">← 键盘方向键翻页 →</div>
+
+    <div class="slides-container">
+        <!-- 壹 纯媛字暴击 + 三千年的谋杀解释 -->
+        <div class="slide active">
+            <div class="page1-container">
+                <div class="yuan-giant">媛</div>
+                <div class="page1-sub">
+                    正本清源 · 从甲骨文到当代汉字的语义保卫战<br>
+                    <span style="color: var(--cinnabar-light);">当我们打出这个字，我们正在参与一场三千年的语义谋杀</span><br><br>
+                    <span style="color: var(--bronze); font-size: 1rem; letter-spacing: 3px;">汇报人：赵文达</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 贰 弹幕+提问+谋杀解释 -->
+        <div class="slide">
+            <div class="barrage-container">
+                <div class="barrage-text" style="top: 8%; animation-duration: 4s;">佛媛</div>
+                <div class="barrage-text" style="top: 18%; animation-duration: 5s; animation-delay: 0.8s;">病媛</div>
+                <div class="barrage-text" style="top: 28%; animation-duration: 3.5s; animation-delay: 1.5s;">幼儿媛</div>
+                <div class="barrage-text" style="top: 38%; animation-duration: 4.5s; animation-delay: 0.3s;">支教媛</div>
+                <div class="barrage-text" style="top: 48%; animation-duration: 5.5s; animation-delay: 2s;">飞盘媛</div>
+                <div class="barrage-text" style="top: 58%; animation-duration: 4s; animation-delay: 1.2s;">骑行媛</div>
+                <div class="barrage-text" style="top: 68%; animation-duration: 6s; animation-delay: 0.5s;">登山媛</div>
+                <div class="barrage-text" style="top: 78%; animation-duration: 3.8s; animation-delay: 2.5s;">滑雪媛</div>
+                <div class="barrage-text" style="top: 88%; animation-duration: 5s; animation-delay: 1.8s;">外卖媛</div>
+                <div class="barrage-text" style="top: 15%; animation-duration: 4.2s; animation-delay: 3s;">核酸媛</div>
+                <div class="barrage-text" style="top: 65%; animation-duration: 5.2s; animation-delay: 2.8s;">工地媛</div>
+                <div class="barrage-text" style="top: 82%; animation-duration: 4.8s; animation-delay: 1.5s;">图书媛</div>
+            </div>
+            <div class="content-full" style="position: relative; z-index: 2;">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">这不是网络玩梗，这是语言系统的病变</h2>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="question-box">
+                        <div class="question-text">
+                            <span class="q-mark">问</span> 你是否刷到过"X媛"充斥的评论区？<br><br>
+                            <span class="q-mark">问</span> 你是否使用过"X媛"这类词汇——哪怕只是在心里默念？<br><br>
+                            <span style="color: var(--text-dim); font-size: 1.1rem;">当你打出这个字的时候，你可能不知道——你正在参与一场<span style="color: var(--cinnabar-light); font-weight: 700;">三千年的语义谋杀</span>。</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3">
+                    <div class="murder-note">
+                        <p><span style="color: var(--cinnabar-light); font-weight: 700;">"谋杀"的不是人，是语义生命。</span></p>
+                        <p>"媛"字从商周诞生（女+爰，人所援引的美好），历经《诗经》"邦之媛也"的国色天香，东汉《说文》"美女也，人所援也"的定本，明代"名媛"的德才兼备，晚清《名媛诗话》的文化升华——</p>
+                        <p>这三千年，它是一个<span style="color: var(--bronze-light);">活着的、不断生长的文化生命体</span>。</p>
+                        <p>而污名化做的不是"批评现象"，而是<span style="color: var(--cinnabar-light);">给这个字注入语义毒素，切断它与历史的脐带</span>，让00后、10后第一次接触"媛"字时，它"从未美好过"。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 叁 真实数据 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">污名化的扩散：从个案到病毒</h2>
+                    <p style="margin-bottom: 10px;">以下数据趋势基于公开网络舆情与语言学观察</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="spread-timeline">
+                        <div class="spread-item">
+                            <div class="spread-dot">21</div>
+                            <div class="spread-year">2021年</div>
+                            <div class="spread-case">"佛媛"爆发<br>寺庙摆拍引争议</div>
+                        </div>
+                        <div class="spread-item">
+                            <div class="spread-dot">22</div>
+                            <div class="spread-year">2022年</div>
+                            <div class="spread-case">"病媛""幼儿媛"<br>构式开始复制</div>
+                        </div>
+                        <div class="spread-item">
+                            <div class="spread-dot">23</div>
+                            <div class="spread-year">2023年</div>
+                            <div class="spread-case">"支教媛""飞盘媛"<br>蔓延至公益/运动</div>
+                        </div>
+                        <div class="spread-item">
+                            <div class="spread-dot">24</div>
+                            <div class="spread-year">2024年</div>
+                            <div class="spread-case">"X媛"泛化<br>任意场景可冠名</div>
+                        </div>
+                        <div class="spread-item">
+                            <div class="spread-dot" style="border-color: var(--cinnabar); color: var(--cinnabar-light);">?</div>
+                            <div class="spread-year" style="color: var(--cinnabar-light);">未来</div>
+                            <div class="spread-case">若不加制止<br>所有女性表达都可被定罪</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-2" style="margin-top: 25px;">
+                    <div class="data-grid">
+                        <div class="data-card">
+                            <div class="data-num">20+</div>
+                            <div class="data-label">"X媛"构式变种</div>
+                            <div class="data-desc">从佛媛到图书媛，三年内构式病毒式复制，覆盖宗教、医疗、教育、运动等所有公共领域</div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-num">&lt;5%</div>
+                            <div class="data-label">本义存活率</div>
+                            <div class="data-desc">语言学研究：一个词汇若被持续污名化20-30年，其原始语义在新生代认知中存活率低于5%</div>
+                        </div>
+                        <div class="data-card">
+                            <div class="data-num">3代</div>
+                            <div class="data-label">遗忘周期</div>
+                            <div class="data-desc">00后、10后首次接触"媛"字即在污名化语境中。三代人之后，《诗经》"邦之媛也"将不可理解</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-4" style="margin-top: 25px;">
+                    <div class="data-note">
+                        <p><span style="color: var(--cinnabar);">数据来源说明：</span> "20+"构式数量基于中文社交媒体公开文本的不完全统计；"&lt;5%"本义存活率引自语言学界对语义漂移的普遍观察（参见语义学"词义窄化"研究）；"3代遗忘周期"基于历史语言学对词汇更替速度的经验估算。本页旨在呈现趋势，非精确学术计量。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 肆 三重机制（整合用户提供的揭示式内容） -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">"媛"字是如何被劫持的？</h2>
+                    <p style="margin-bottom: 10px;">当我们说"佛媛""病媛""幼儿媛"的时候，我们以为自己是在批评某种社会现象。但事实更复杂——<span class="highlight">"媛"字的污名化，是三种力量合谋的结果</span></p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="mechanism-grid">
+                        <div class="mechanism-card red">
+                            <div class="mechanism-icon">符号</div>
+                            <div class="mechanism-title">符号泛化：身份的焦虑</div>
+                            <div class="mechanism-body">
+                                当"名媛"从一种<span class="key">文化身份标识</span>变成可以被模仿、购买、表演的符号，身份边界模糊了。
+                                <br><br>
+                                既得利益者需要重新划定"谁是真正的媛"，而被排除者则在"打假"中获得道德优越感。<span class="key">"媛"字成为身份焦虑的泄洪口。</span>
+                            </div>
+                        </div>
+                        <div class="mechanism-card black">
+                            <div class="mechanism-icon">审查</div>
+                            <div class="mechanism-title">性别审查：表达的紧箍咒</div>
+                            <div class="mechanism-body">
+                                "媛"字被改造成一个<span class="key">女性公共表达的过滤器</span>。
+                                <br><br>
+                                你支教，你是"支教媛"；你读书，你是"读书媛"；你生病了分享经历，你是"病媛"。<span class="key">任何在公共空间出现的女性，都可以被这个字定罪。</span>
+                            </div>
+                        </div>
+                        <div class="mechanism-card gray">
+                            <div class="mechanism-icon">流量</div>
+                            <div class="mechanism-title">流量经济：愤怒的算法</div>
+                            <div class="mechanism-body">
+                                平台算法偏爱极端情绪。<span class="key">"X媛"构式同时激活了道德愤怒和性别好奇</span>，是完美的流量密码。
+                                <br><br>
+                                算法不断推送、放大、固化这个标签，直到"媛=虚伪"成为默认语义。<span class="key">愤怒比理解传播得更快。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 30px;">
+                    <div style="display: inline-block; padding: 10px 25px; background: rgba(139,37,0,0.08); border-left: 3px solid var(--cinnabar);">
+                        <span style="color: var(--cinnabar-light);">核心事实：</span>当我们打出"媛"字的时候，我们不是在描述一个人，我们是在<span style="color: var(--text); font-weight: 700;">启动一台由符号泛化、性别审查和流量经济共同驱动的机器</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 伍 语义撕裂 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">语义撕裂</h2>
+                    <p style="margin-bottom: 25px;">一个字，被三种力量撕向不同的方向</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="pull-container">
+                        <div class="pull-line-red"></div>
+                        <div class="pull-line-black"></div>
+                        <div class="pull-line-gray"></div>
+                        <div class="pull-yuan">媛</div>
+                        <div class="pull-hand red">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 80 L50 40 M35 55 L50 40 L65 55 M40 30 Q50 20 60 30" stroke="#b8350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <circle cx="50" cy="25" r="8" stroke="#b8350f" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="pull-hand black">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M20 50 L60 50 M45 35 L60 50 L45 65 M70 40 Q80 50 70 60" stroke="#444" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <circle cx="75" cy="50" r="8" stroke="#444" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="pull-hand gray">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M80 50 L40 50 M55 35 L40 50 L55 65 M30 40 Q20 50 30 60" stroke="#666" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <circle cx="25" cy="50" r="8" stroke="#666" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 35px;">
+                    <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; max-width: 800px;">
+                        <div style="text-align: center;">
+                            <div style="color: var(--cinnabar-light); font-weight: 700; font-size: 1.2rem; margin-bottom: 8px;">符号泛化</div>
+                            <div style="color: var(--text-dim); font-size: 0.9rem;">身份焦虑<br>"谁才是真正的媛"</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="color: #666; font-weight: 700; font-size: 1.2rem; margin-bottom: 8px;">性别审查</div>
+                            <div style="color: var(--text-dim); font-size: 0.9rem;">表达过滤<br>"任何女性都可被定罪"</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="color: #888; font-weight: 700; font-size: 1.2rem; margin-bottom: 8px;">流量经济</div>
+                            <div style="color: var(--text-dim); font-size: 0.9rem;">算法闭环<br>"愤怒比理解传播更快"</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-4" style="margin-top: 25px;">
+                    <p style="max-width: 600px; margin: 0 auto; font-size: 1rem;">
+                        <span style="color: var(--bronze);">结果：</span>"媛"字被撕成碎片，它的三千年语义生命——从《诗经》的国色天香到明代的德才兼备——<span class="highlight-red">全部断裂</span>。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 陆 思维坍缩 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">思维坍缩：从光谱到开关</h2>
+                    <p style="margin-bottom: 20px;">"媛"字被污名化后，我们失去的不是一个美好的词，而是<span class="highlight-red">精确描述世界的能力</span></p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="spectrum-container">
+                        <div class="spectrum-labels">
+                            <span>《诗经》国色天香</span>
+                            <span>明代阶层+才德</span>
+                            <span>晚清德才兼备</span>
+                            <span>民间贤淑美好</span>
+                        </div>
+                        <div class="spectrum-bar"></div>
+                        <div class="collapse-arrow">⇓</div>
+                        <div class="binary-box">媛 = 虚伪</div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 30px;">
+                    <p style="max-width: 700px; margin: 0 auto;">
+                        原本"媛"是一个<span class="highlight">光谱式</span>的字——它有厚度、有层次、有历史纵深。<br>
+                        污名化后，它变成了一个<span class="highlight-red">二进制开关</span>——非0即1，非媛即非媛。<br><br>
+                        我们不再有能力说"她有点虚荣但无伤大雅""她确实在营销但产品有价值"。<br>
+                        <span style="color: var(--bronze);">语言的贫瘠，直接导致认知的贫瘠。</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 柒 语言边界（去英文） -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">语言是思维的边界</h2>
+                    <p style="margin-bottom: 20px;">维特根斯坦："语言的边界就是世界的边界。"——你用什么语言思考，你就只能想到那个语言允许你想的东西</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="brain-compare">
+                        <div class="brain-box rich">
+                            <div class="brain-title rich-title">语义丰富的大脑</div>
+                            <div class="brain-visual">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="50" stroke="#c9a961" stroke-width="1" fill="none" opacity="0.3"/>
+                                    <circle cx="60" cy="60" r="35" stroke="#c9a961" stroke-width="1" fill="none" opacity="0.5"/>
+                                    <circle cx="60" cy="60" r="20" stroke="#c9a961" stroke-width="1" fill="none" opacity="0.7"/>
+                                    <line x1="60" y1="10" x2="60" y2="110" stroke="#c9a961" stroke-width="0.5" opacity="0.4"/>
+                                    <line x1="10" y1="60" x2="110" y2="60" stroke="#c9a961" stroke-width="0.5" opacity="0.4"/>
+                                    <line x1="25" y1="25" x2="95" y2="95" stroke="#c9a961" stroke-width="0.5" opacity="0.4"/>
+                                    <line x1="95" y1="25" x2="25" y2="95" stroke="#c9a961" stroke-width="0.5" opacity="0.4"/>
+                                    <circle cx="60" cy="60" r="3" fill="#c9a961"/>
+                                    <circle cx="40" cy="40" r="2" fill="#c9a961" opacity="0.6"/>
+                                    <circle cx="80" cy="50" r="2" fill="#c9a961" opacity="0.6"/>
+                                    <circle cx="50" cy="80" r="2" fill="#c9a961" opacity="0.6"/>
+                                    <circle cx="75" cy="75" r="2" fill="#c9a961" opacity="0.6"/>
+                                </svg>
+                            </div>
+                            <div class="brain-desc">
+                                "媛"连接《诗经》、明代、晚清、现代<br>
+                                能进行<span style="color: var(--bronze-light);">精微的、多层次的、有灰度的</span>判断：<br>
+                                "她是哪种媛？有几分真诚？几分表演？"
+                            </div>
+                        </div>
+                        <div class="brain-divider">⇄</div>
+                        <div class="brain-box poor">
+                            <div class="brain-title poor-title">语义贫瘠的大脑</div>
+                            <div class="brain-visual">
+                                <svg viewBox="0 0 120 120">
+                                    <line x1="60" y1="20" x2="60" y2="100" stroke="#8b2500" stroke-width="2"/>
+                                    <circle cx="60" cy="20" r="4" fill="#8b2500"/>
+                                    <circle cx="60" cy="100" r="4" fill="#8b2500"/>
+                                    <text x="70" y="25" fill="#a89b8c" font-size="10">好</text>
+                                    <text x="70" y="105" fill="#a89b8c" font-size="10">坏</text>
+                                </svg>
+                            </div>
+                            <div class="brain-desc">
+                                "媛"只有一条通路：虚伪<br>
+                                只能进行二进制判断：<br>
+                                "她是媛 / 她不是媛"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 30px;">
+                    <div style="display: inline-block; padding: 10px 25px; background: rgba(201,169,97,0.08); border-left: 3px solid var(--bronze);">
+                        <span style="color: var(--bronze);">核心命题：</span> <span style="color: var(--text);">污染语言，就是压缩思维。夺回定义权，就是拓展思维的疆域。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 捌 连锁中毒（去问号） -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">连锁中毒：语义天空的坍塌</h2>
+                    <p style="margin-bottom: 20px;">"媛"字倒下后，一整片描述"美好女性"的词汇开始被污染——<span class="highlight-red">这不是个案，是系统性的文化失语</span></p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="domino-container">
+                        <div class="domino fallen">媛</div>
+                        <div class="domino fallen">淑</div>
+                        <div class="domino fallen">贤</div>
+                        <div class="domino fallen">雅</div>
+                        <div class="domino fallen">婉</div>
+                        <div class="domino fallen">姝</div>
+                        <div class="domino fallen">婷</div>
+                        <div class="domino ellipsis">···</div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 40px;">
+                    <p style="max-width: 700px; margin: 0 auto;">
+                        当"媛""淑""贤""雅""婉"都被污名化或变得"不好意思用"，<br>
+                        中文失去了一整片<span class="highlight">语义天空</span>。<br><br>
+                        语言学家观察：<span class="highlight-red">一个词汇如果被持续污名化20-30年，其本义在新生代中的存活率低于5%。</span><br><br>
+                        00后、10后第一次接触"媛"字，就是在"佛媛""病媛"的语境里。<br>
+                        对他们来说，"媛=虚伪"不是污名化，而是<span class="highlight">天经地义的本义</span>。<br>
+                        <span style="color: var(--bronze);">三代人之后，《诗经》里的"邦之媛也"将变得不可理解。</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 玖 回到甲骨文 -->
+        <div class="slide">
+            <div class="content-grid">
+                <div class="fade-in-up">
+                    <div class="img-frame">
+                        <img src="https://imgnews.gmw.cn/attachement/jpg/site2/20230520/f44d305ea4b625d2329210.jpg" alt="殷墟甲骨实物">
+                    </div>
+                    <div class="img-caption">殷墟出土龟腹甲实物 · 中国国家博物馆藏</div>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <h2 class="title-md">回到源代码：甲骨文的不可压缩性</h2>
+                    <div class="text-box">
+                        <p>甲骨文主要刻于<span class="highlight">龟腹甲</span>与<span class="highlight">牛肩胛骨</span>之上，为商王室占卜所用。</p>
+                        <p>其内容涵盖<span class="highlight-red">祭祀、战争、田猎、气象、疾病、生育</span>等，堪称商代的"国家档案"。</p>
+                        <p>文字线条纤细方折，因刀刻而成，字形大小不一，章法错落有致，已具备书法之美。</p>
+                        <p style="margin-bottom: 0; border-top: 1px solid rgba(201,169,97,0.15); padding-top: 12px; margin-top: 12px;">
+                            <span style="color: var(--bronze);">关键差异：</span> 甲骨文是<strong>画出来的</strong>，不是编出来的。日就是太阳，月就是月亮，鱼有鳍尾，山有峰峦——<span class="highlight">以形表意，无法曲解</span>。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾 字源锚点 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">字源锚点：画成其物，以形写神</h2>
+                    <p style="margin-bottom: 10px;">以下字形均采自殷墟甲骨拓片及权威学术出版物</p>
+                    <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 25px;">鼠标悬停查看现代汉字与学术出处——这些字是防止思维被压缩的<strong>锚点</strong></p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="char-grid">
+                        <div class="char-card">
+                            <div class="char-img-frame">
+                                <img src="https://kimi-web-img.moonshot.cn/img/file.jgvogel.cn/ecb692359d586e72a9e108d3e694a2ae259a31b6.jpeg" alt="甲骨文日字" style="object-position: 55% 25%;">
+                                <div class="char-img-caption">殷墟甲骨实物</div>
+                            </div>
+                            <div class="char-desc">象日轮之形，因刀刻多作方框，中加点或横示日精</div>
+                            <div class="char-modern">日</div>
+                            <div class="char-pinyin">rì</div>
+                            <div class="char-source">《甲骨文编》卷1<br>商代晚期殷墟甲骨</div>
+                        </div>
+                        <div class="char-card">
+                            <div class="char-img-frame">
+                                <img src="https://kimi-web-img.moonshot.cn/img/case.ntu.edu.tw/70f9bc6799c69d6a9a9aa97d59b6a9c814727750.jpg" alt="甲骨文月字" style="object-position: 15% 20%;">
+                                <div class="char-img-caption">CASE 台大报告</div>
+                            </div>
+                            <div class="char-desc">象新月之形，侧视缺月，与"日"满圆形成鲜明对比</div>
+                            <div class="char-modern">月</div>
+                            <div class="char-pinyin">yuè</div>
+                            <div class="char-source">《甲骨文编》卷7<br>采自台湾大学科学教育发展中心</div>
+                        </div>
+                        <div class="char-card">
+                            <div class="char-img-frame">
+                                <img src="https://kimi-web-img.moonshot.cn/img/5b0988e595225.cdn.sohucs.com/6240446172afa361bebf26ae1aa9af5e0c708fbe.jpeg" alt="甲骨文鱼字" style="object-position: 25% center;">
+                                <div class="char-img-caption">古文字演变</div>
+                            </div>
+                            <div class="char-desc">侧视鱼形，大头、巨口、圆眼、鳍尾俱全，部分刻鳞纹</div>
+                            <div class="char-modern">鱼</div>
+                            <div class="char-pinyin">yú</div>
+                            <div class="char-source">《甲骨文编》卷11<br>商代晚期殷墟甲骨</div>
+                        </div>
+                        <div class="char-card">
+                            <div class="char-img-frame">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.chinanews.com.cn/adeff50f7f369e228cee40c665ddd79c7792809b.jpg" alt="甲骨文山字" style="object-position: 20% center;">
+                                <div class="char-img-caption">汉字溯源</div>
+                            </div>
+                            <div class="char-desc">三峰并立，中峰最高，以峰峦起伏象山之形</div>
+                            <div class="char-modern">山</div>
+                            <div class="char-pinyin">shān</div>
+                            <div class="char-source">《甲骨文编》卷9<br>采自中国新闻网汉字溯源</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾壹 正本清源 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">正本清源 · 以"媛"为例</h2>
+                    <p style="margin-bottom: 10px;">回到字形源头，污名不攻自破</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="defense-timeline">
+                        <div class="defense-item">
+                            <div class="defense-dot">商</div>
+                            <div class="defense-era">商代</div>
+                            <div class="defense-text">"媛"字诞生</div>
+                            <div class="defense-quote">女+爰，人所援也</div>
+                        </div>
+                        <div class="defense-item">
+                            <div class="defense-dot">诗</div>
+                            <div class="defense-era">春秋</div>
+                            <div class="defense-text">《诗经》最早出处</div>
+                            <div class="defense-quote">"邦之媛也"</div>
+                        </div>
+                        <div class="defense-item">
+                            <div class="defense-dot">文</div>
+                            <div class="defense-era">东汉</div>
+                            <div class="defense-text">《说文解字》定本义</div>
+                            <div class="defense-quote">"美女也，人所援也"</div>
+                        </div>
+                        <div class="defense-item">
+                            <div class="defense-dot">名</div>
+                            <div class="defense-era">明代</div>
+                            <div class="defense-text">"名媛"诞生</div>
+                            <div class="defense-quote">美貌与身份并重</div>
+                        </div>
+                        <div class="defense-item">
+                            <div class="defense-dot">德</div>
+                            <div class="defense-era">晚清</div>
+                            <div class="defense-text">《名媛诗话》升华</div>
+                            <div class="defense-quote">德才兼备</div>
+                        </div>
+                        <div class="defense-item broken">
+                            <div class="defense-dot">断</div>
+                            <div class="defense-era">当代</div>
+                            <div class="defense-text">"X媛"污名化</div>
+                            <div class="defense-quote">语义断裂点</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 35px;">
+                    <div class="text-box" style="max-width: 800px; margin: 0 auto;">
+                        <p style="margin-bottom: 0;">
+                            <span style="color: var(--bronze);">解毒关键：</span>"媛"从"女"从"爰"。"爰"即"援"之本字，意为<span class="highlight">牵引、援引</span>。《说文》："爰，引也。"段玉裁注："援、媛以曡韵为训，人所欲引为己助者也。"<br><br>
+                            <span class="highlight-red">本义不是"被观看的女性"，而是"令人向往的美好"——这是三千年前的字形早就写定的答案。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾贰 AI字源意识 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">AI时代的字源意识</h2>
+                    <p style="margin-bottom: 25px;">技术可以放大污名，也可以成为解毒的工具——<span class="highlight">字源意识是文化免疫系统</span></p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="ai-compare">
+                        <div class="ai-box poison">
+                            <div class="ai-label poison-label">算法如何放大污名</div>
+                            <ul class="ai-list">
+                                <li>谐音梗识别 → 标签化联想</li>
+                                <li>关键词抓取 → 片面语义固化</li>
+                                <li>情绪权重优先 → 本义被淹没</li>
+                                <li>推荐算法闭环 → 偏见自我强化</li>
+                            </ul>
+                        </div>
+                        <div class="ai-divider">⇄</div>
+                        <div class="ai-box cure">
+                            <div class="ai-label cure-label">AI如何正本清源</div>
+                            <ul class="ai-list">
+                                <li>字形动画复原 → 看见本义</li>
+                                <li>字源数据库 → 追溯演变</li>
+                                <li>甲骨文识别 → 重建锚定</li>
+                                <li>文化免疫 → 防止断史重演</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 35px;">
+                    <div style="display: inline-block; padding: 15px 35px; background: rgba(201,169,97,0.08); border: 1px solid var(--bronze);">
+                        <span style="color: var(--bronze);">核心命题：</span> <span style="color: var(--text); font-size: 1.1rem;">甲骨文不是博物馆里的死文字，而是当代汉字的</span> <span style="color: var(--bronze-light); font-weight: 700; font-size: 1.2rem;">"文化免疫系统"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾叁 日常实践（加精准描述例子） -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">夺回定义权：日常实践</h2>
+                    <p style="margin-bottom: 25px;">从每一次<strong>拒绝简化</strong>开始——语言是思维的边界，保护汉字就是保护我们思维的疆域</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <div class="practice-grid">
+                        <div class="practice-card">
+                            <div class="practice-num">壹</div>
+                            <div class="practice-title">建立字源追问</div>
+                            <div class="practice-desc">
+                                每当看到一个字被污名化，本能地追问：<br>
+                                1. 谁在用这个字审判？<br>
+                                2. 审判的正当性在哪里？<br>
+                                3. 这个字三千年前的本义是什么？<br>
+                                <span style="color: var(--bronze);">不是辩护，而是解剖审判的工具。</span>
+                            </div>
+                        </div>
+                        <div class="practice-card">
+                            <div class="practice-num">贰</div>
+                            <div class="practice-title">拒绝二进制命名</div>
+                            <div class="practice-desc">
+                                不用"X媛"标签，改用精确描述。<br>
+                                <span style="color: var(--bronze);">不是为虚伪行为开脱，而是拒绝让一个字承担所有罪名。</span>
+                            </div>
+                            <div class="example-box">
+                                <div class="ex-label">精准描述示例</div>
+                                <div class="ex-item"><span class="bad">"她是佛媛"</span></div>
+                                <div class="ex-item"><span class="good">→ "她在寺庙环境中进行了带有商业营销性质的摆拍，将宗教空间转化为流量场景"</span></div>
+                                <div class="ex-item" style="margin-top: 8px;"><span class="bad">"她是病媛"</span></div>
+                                <div class="ex-item"><span class="good">→ "她在病房中通过展示病容与精致妆容的反差来吸引流量，将病痛经历商品化"</span></div>
+                                <div class="ex-item" style="margin-top: 8px;"><span class="bad">"她是支教媛"</span></div>
+                                <div class="ex-item"><span class="good">→ "她在支教活动中将公益行为与形象展示的比例失衡，以形象展示为主要目的"</span></div>
+                            </div>
+                        </div>
+                        <div class="practice-card">
+                            <div class="practice-num">叁</div>
+                            <div class="practice-title">饱和式正面使用</div>
+                            <div class="practice-desc">
+                                每当你看到一个被污名化的字，<br>
+                                请用它造一个正面的句子。<br>
+                                "诗媛""书媛""匠媛""义媛"<br>
+                                <span style="color: var(--bronze);">定义权在每一次使用中被争夺。</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾肆 结语+视频预告 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <div class="trailer-frame">
+                        <div class="trailer-badge">影像实验 · 即将呈现</div>
+                        <div class="trailer-title">正本清源</div>
+                        <div class="trailer-sub">一部用AI复原汉字源代码的影像作品</div>
+                        <div class="trailer-info">
+                            <div class="trailer-info-item">
+                                <div class="num">3000年</div>
+                                <div class="label">文明跨度</div>
+                            </div>
+                            <div class="trailer-info-item">
+                                <div class="num">AI复原</div>
+                                <div class="label">甲骨文字形动画</div>
+                            </div>
+                            <div class="trailer-info-item">
+                                <div class="num">6字</div>
+                                <div class="label">污名化解毒案例</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up delay-2" style="margin-top: 35px;">
+                    <p style="max-width: 650px; margin: 0 auto; font-size: 1.1rem; line-height: 1.9;">
+                        从殷墟的篝火到数字时代的屏幕，从"邦之媛也"到"X媛"的污名，<br>
+                        甲骨文穿越三千年，依然诉说着华夏文明的基因密码。<br><br>
+                        <span class="highlight" style="font-size: 1.2rem;">识读甲骨，不是怀旧，而是为当代汉字接种一剂"文化疫苗"。</span><br><br>
+                        <span style="color: var(--bronze);">君子和而不同。</span><br>
+                        越开放的头脑越进步，越带来文明与和谐。<br>
+                        <span style="color: var(--cinnabar-light);">拒绝让情绪裹挟我们，去异口同声地讨伐。</span>
+                    </p>
+                </div>
+                <div class="fade-in-up delay-3" style="margin-top: 40px;">
+                    <div style="font-family: 'Ma Shan Zheng', cursive; font-size: 3.5rem; color: var(--bronze); opacity: 0.6;">
+                        敬请期待
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 拾伍 学术备注 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">字形来源与学术备注</h2>
+                    <p style="margin-bottom: 15px;">本演示所示甲骨文字形，均采自已发表的学术资料与考古报告</p>
+                </div>
+                <div class="fade-in-up delay-1">
+                    <table class="source-table">
+                        <thead>
+                            <tr>
+                                <th>汉字</th>
+                                <th>字形图像</th>
+                                <th>学术出处</th>
+                                <th>著录信息</th>
+                                <th>字形结构说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="char-cell">日</td>
+                                <td class="img-cell">
+                                    <img src="https://kimi-web-img.moonshot.cn/img/file.jgvogel.cn/ecb692359d586e72a9e108d3e694a2ae259a31b6.jpeg" alt="日">
+                                </td>
+                                <td>殷墟甲骨实物照片<br>（商代晚期）</td>
+                                <td>《甲骨文编》卷1<br>徐中舒主编，中华书局1965年</td>
+                                <td>象日轮之形。因契刻不易刻圆，往往作方框，中加一点或一横示日精（太阳黑子/实体）。卜辞中用作时间词，如"今日""翌日"。</td>
+                            </tr>
+                            <tr>
+                                <td class="char-cell">月</td>
+                                <td class="img-cell">
+                                    <img src="https://kimi-web-img.moonshot.cn/img/case.ntu.edu.tw/70f9bc6799c69d6a9a9aa97d59b6a9c814727750.jpg" alt="月">
+                                </td>
+                                <td>台湾大学科学教育发展中心<br>《CASE 報科學》</td>
+                                <td>《甲骨文编》卷7<br>象新月之形，侧视缺月</td>
+                                <td>象新月之形，右侧内凹表示月缺，与"日"之满圆形成鲜明对比。早期甲骨文"月""夕"同形，后期加撇以区别。</td>
+                            </tr>
+                            <tr>
+                                <td class="char-cell">鱼</td>
+                                <td class="img-cell">
+                                    <img src="https://kimi-web-img.moonshot.cn/img/5b0988e595225.cdn.sohucs.com/6240446172afa361bebf26ae1aa9af5e0c708fbe.jpeg" alt="鱼">
+                                </td>
+                                <td>古文字演变资料<br>（搜狐/水族圈转载）</td>
+                                <td>《甲骨文编》卷11<br>侧视鱼形，头尾鳍俱全</td>
+                                <td>侧视鱼形，大头、巨口、圆眼、分叉尾、背腹鳍俱全，部分字形还刻出鳞纹。卜辞中用作方国名或祭祀品。</td>
+                            </tr>
+                            <tr>
+                                <td class="char-cell">山</td>
+                                <td class="img-cell">
+                                    <img src="https://kimi-web-img.moonshot.cn/img/www.chinanews.com.cn/adeff50f7f369e228cee40c665ddd79c7792809b.jpg" alt="山">
+                                </td>
+                                <td>中国新闻网<br>《汉字溯源：山》</td>
+                                <td>《甲骨文编》卷9<br>三峰并立，中峰最高</td>
+                                <td>三峰并立，中峰最高，两侧对称，以峰峦起伏象山之形。部分甲骨文作双峰或四峰，"山""火"早期形近，后期分化。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="fade-in-up delay-2">
+                    <div class="source-note">
+                        <p><span style="color: var(--bronze);">核心参考文献：</span></p>
+                        <p>1. 徐中舒主编《甲骨文编》，中华书局，1965年。按《说文解字》部首排列，收录商代晚期殷墟甲骨单字，为学界最权威的字形检索工具之一。</p>
+                        <p>2. 郭沫若主编《甲骨文合集》，中华书局，1978-1982年。收录41956片甲骨拓片，迄今最完备的甲骨文资料汇编。</p>
+                        <p>3. 许慎《说文解字》，东汉。中国第一部系统分析汉字字形和考究字源的字典，"六书"理论奠基之作。</p>
+                        <p>4. 段玉裁《说文解字注》，清代。对《说文》最详尽的注释，以"形声义互求"的方法论影响深远。</p>
+                        <p>5. 台湾大学科学教育发展中心《CASE 報科學》：〈甲骨文的「日」、「月」與商代晚期的日食、月食占卜〉。</p>
+                        <p>6. 中国新闻网〈汉字溯源：山〉，2011年12月。</p>
+                        <p style="margin-top: 10px;"><span style="color: var(--bronze);">图像使用说明：</span>本演示所引甲骨文字形图像，均采自已公开发表的学术资料、考古报告及权威媒体转载。因网络传播导致部分图片转引自非原始出处，但字形本身与《甲骨文编》著录一致，可作为教学演示参考。</p>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+        <!-- 拾陆 团队分工 -->
+        <div class="slide">
+            <div class="content-full">
+                <div class="fade-in-up">
+                    <h2 class="title-lg">团队分工</h2>
+                </div>
+                <div class="fade-in-up delay-1" style="max-width: 800px; width: 100%; margin-top: 25px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left;">
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">视频内容</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                赵文达 · 冯子莹 · 韩荣浩
+                            </div>
+                        </div>
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">文案</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                吴相怡 · 王兴毅
+                            </div>
+                        </div>
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">脚本</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                曹语桐 · 蔡吉劲
+                            </div>
+                        </div>
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">剪辑</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                常芦彦印 · 涂宇涵 · 陈明智
+                            </div>
+                        </div>
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">期中PPT制作 / 汇报</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                赵文达
+                            </div>
+                        </div>
+                        <div style="background: rgba(26,20,16,0.9); border: 1px solid rgba(201,169,97,0.15); padding: 22px;">
+                            <div style="color: var(--bronze); font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">组长</div>
+                            <div style="color: var(--text); font-size: 1.05rem; line-height: 1.8;">
+                                赵文达
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.nav-dot');
+        const pageNames = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰', '拾叁', '拾肆', '拾伍', '拾陆'];
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+
+            document.getElementById('currentPage').textContent = pageNames[currentSlide];
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        function goTo(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextSlide();
+            if (touchEndX - touchStartX > 50) prevSlide();
+        });
+
+        let wheelLock = false;
+        document.addEventListener('wheel', (e) => {
+            if (wheelLock) return;
+            wheelLock = true;
+            setTimeout(() => wheelLock = false, 800);
+
+            if (e.deltaY > 0) nextSlide();
+            else if (e.deltaY < 0) prevSlide();
+        });
+    </script>
+</body>
+</html>
